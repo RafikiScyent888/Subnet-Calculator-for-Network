@@ -1781,12 +1781,12 @@
   .lookup-empty { padding: 1.25rem; text-align: center; color: var(--text-dim); font-size: var(--fs-sm); }
 
   /* ---------- footer ---------- */
-  footer {
+  .rack-foot {
     background: var(--ink);
     color: #93a7a4;
     border-top: 3px solid var(--magenta);
   }
-  footer .wrap {
+  .rack-foot .wrap {
     padding: 1.5rem clamp(1rem, 3vw, 2.25rem);
     display: flex;
     justify-content: space-between;
@@ -1909,7 +1909,7 @@
     .osi-flow-controls, .osi-flow-envelope, .osi-flow-status,
     .lookup-search, .instructor-toggle__msg,
     .pin-modal,
-    footer { display: none !important; }
+    .rack-foot { display: none !important; }
 
     .faceplate { background: #fff !important; color: #111 !important; border-bottom: 2px solid #111; }
     .faceplate__eyebrow, .faceplate__eyebrow-text, .faceplate h1, .faceplate h1 span, .faceplate p { color: #111 !important; }
@@ -1953,6 +1953,41 @@
 
     a[href]::after { content: none !important; }
   }
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;text-transform:none;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center;letter-spacing:normal;text-transform:none}
+@media print{#cwp-footer{background:#fff;color:#111;border-top-color:#111}#cwp-footer p{color:#111}}
+</style>
+<style id="aaa-contrast">
+/* AAA contrast and layout (14 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), same hues, deeper. */
+/* the amber tile: Patch Bay's own tile since 17 October 2026, black lettering on pale amber in every theme (dark on #c96a08 was 4.6-4.9:1) */
+.module[data-circuit="amber"]{--panel:#f4ddbd;--panel-alt:#efd2a9;--paper:#faefe0;--border:#7c4e0e;--text:#000000;--text-dim:#3b280c;--state-ok:var(--text);--state-hint:var(--text);--state-given:var(--text);--state-err:var(--text);--guide-accent:var(--text);--focus-ring:var(--text)}
+@media (prefers-color-scheme: dark){.module[data-circuit="amber"]{--panel:#e7cca6;--panel-alt:#e0c094;--paper:#f1dfc6;--border:#5c3a0a;--text:#000000;--text-dim:#3b280c}}
+:root[data-theme="light"] .module[data-circuit="amber"]{--panel:#f4ddbd;--panel-alt:#efd2a9;--paper:#faefe0;--border:#7c4e0e;--text:#000000;--text-dim:#3b280c}
+:root[data-theme="dark"] .module[data-circuit="amber"]{--panel:#e7cca6;--panel-alt:#e0c094;--paper:#f1dfc6;--border:#5c3a0a;--text:#000000;--text-dim:#3b280c}
+/* the address block bar: Patch Bay's, black lettering on light red and amber (white on red was 5.1:1, on amber 3.8:1; 2.0:1 in the dark theme) */
+.block-bar__net,.block-bar__bcast{background:#ee8a8a}
+.block-bar__hosts{background:#e8a33d}
+.block-bar > .block-bar__net,.block-bar > .block-bar__hosts,.block-bar > .block-bar__bcast{color:#000}
+/* the class tags, as Patch Bay: deeper on white, lighter on the dark theme */
+.class-tag--A{color:#065450;border-color:#065450}
+.class-tag--B{color:#733d00;border-color:#733d00}
+@media (prefers-color-scheme: dark){.class-tag--A{color:#2fe0db;border-color:#2fe0db}.class-tag--B{color:#ffa23a;border-color:#ffa23a}.class-tag--C{color:#ff7fae;border-color:#ff7fae}}
+[data-theme="dark"] .class-tag--A{color:#2fe0db;border-color:#2fe0db}
+[data-theme="dark"] .class-tag--B{color:#ffa23a;border-color:#ffa23a}
+[data-theme="dark"] .class-tag--C{color:#ff7fae;border-color:#ff7fae}
+[data-theme="light"] .class-tag--A{color:#065450;border-color:#065450}
+[data-theme="light"] .class-tag--B{color:#733d00;border-color:#733d00}
+[data-theme="light"] .class-tag--C{color:#9c2050;border-color:#9c2050}
+/* a button that can't be pressed yet */
+.btn:disabled,.btn:disabled:hover{opacity:1;background:#cbd5e1;color:#0b1220;border:2px dashed #475569;cursor:not-allowed;filter:none}
+/* the header's eyebrow: the bright cyan on the dark faceplate in both themes (the light theme's teal was 5.3:1 at 11px) */
+.faceplate__eyebrow{color:#2fe0db}
+/* the 32-bit mask in binary: on a phone it ran past its tile's edge and was cut off; it wraps at the dots instead */
+.result-cell .v{overflow-wrap:anywhere;min-width:0}
+.rack-foot{color:#c3d0ce}
 </style>
 </head>
 <body>
@@ -2137,12 +2172,13 @@
     </div>
   </main>
 
-  <footer>
+  <div class="rack-foot">
     <div class="wrap">
       <span>SUBNET CALCULATOR · LIFTED FROM PATCH BAY REV 1.0</span>
       <span>ALL CIRCUITS NOMINAL</span>
     </div>
-  </footer>
+  </div>
+  <footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </div>
 
 <div class="pin-modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" hidden>
@@ -2696,7 +2732,9 @@
      sandboxed contexts (including this page's own hosting) block native
      prompt/alert/confirm dialogs outright, which made the toggle silently
      do nothing when clicked — no error, no visible PIN box, nothing. */
-  var INSTRUCTOR_PIN = "3693";
+  /* Only a hash of the instructor PIN is kept in this public page (FNV-1a, as Patch Bay). */
+  var PIN_HASH = 1166938428;
+  function pinOk(v) { var s = "patchbay-instructor:" + String(v).trim(), h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h === PIN_HASH; }
   var pinModal = document.getElementById("pinModal");
   var pinModalInput = document.getElementById("pinModalInput");
   var pinModalMsg = document.getElementById("pinModalMsg");
@@ -2754,7 +2792,7 @@
 
   function submitPinModal() {
     if (!pinModalPending) return;
-    if (pinModalInput.value === INSTRUCTOR_PIN) {
+    if (pinOk(pinModalInput.value)) {
       var pending = pinModalPending;
       pinModalPending = null;
       setTimeout(function () {
